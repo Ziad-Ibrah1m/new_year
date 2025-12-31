@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026!</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Cairo:wght@400;700&family=Poppins:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #0f0c29, #302b63, #24243e);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            z-index: 10;
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-family: 'Bungee Shade', cursive;
+            font-size: clamp(3rem, 10vw, 5rem);
+            margin: 0;
+            background: linear-gradient(to right, #00dbde, #fc00ff, #00dbde);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: moveGradient 3s linear infinite, scaleUp 1.2s ease-out forwards;
+        }
+
+        .message-box {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 1.5s ease-out 0.8s forwards;
+        }
+
+        .message-box h2 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #00d4ff;
+        }
+
+        .message-box p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-weight: 300;
+            margin: 0;
+        }
+
+        /* Styling for your custom Arabic words */
+        .arabic-message {
+            display: block;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            font-size: 1.4rem;
+            color: #ffcc00;
+            /* Golden color to highlight the humor */
+            margin: 15px 0 !important;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            color: #ff007f;
+            font-weight: 700;
+        }
+
+        @keyframes moveGradient {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes scaleUp {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: white;
+            background: transparent;
+            border: 2px solid #00d4ff;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #00d4ff;
+            color: #0f0c29;
+            box-shadow: 0 0 20px #00d4ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Happy 2026</h1>
+
+        <div class="message-box">
+            <h2>To My Amazing Coworkers,</h2>
+            <span class="arabic-message">
+                اخوانى و اوخواتى الفلاحين والفلاحات، اللى مضيعين كل فلوسنا ع الاكل ومقضيين كل وقتنا تريقة ع الشغل وعلى
+                نفسنا كل سنه وانتوا طيبين
+            </span>
+
+            <p>
+                Thank you for your support, the laughs, and for being my
+                <span class="highlight">second family</span>.
+            </p>
+        </div>
+
+        <button class="btn" onclick="fireworks()">✨ Send More Magic ✨</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        function fireworks() {
+            const end = Date.now() + 3 * 1000;
+            const colors = ['#00d4ff', '#ff007f', '#ffffff', '#fc00ff'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        window.onload = fireworks;
+    </script>
+</body>
+
+</html>
